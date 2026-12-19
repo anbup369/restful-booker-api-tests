@@ -1,0 +1,13 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Restful Booker API Test Suite" parallel="classes" thread-count="2">
+    <listeners>
+        <listener class-name="com.herokuapp.restfulbooker.listeners.TestListener"/>
+    </listeners>
+    <test name="Restful Booker API Regression">
+        <packages>
+            <package name="com.herokuapp.restfulbooker.ping"/>
+            <package name="com.herokuapp.restfulbooker.auth"/>
+            <package name="com.herokuapp.restfulbooker.booking"/>
+        </packages>
+    </test>
+</suite>

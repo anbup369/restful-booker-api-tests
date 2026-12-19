@@ -1,0 +1,45 @@
+[
+  {
+    "firstname": "Jim",
+    "lastname": "Brown",
+    "totalprice": 111,
+    "depositpaid": true,
+    "bookingdates": {
+      "checkin": "2026-06-01",
+      "checkout": "2026-06-05"
+    },
+    "additionalneeds": "Breakfast"
+  },
+  {
+    "firstname": "Sally",
+    "lastname": "White",
+    "totalprice": 250,
+    "depositpaid": false,
+    "bookingdates": {
+      "checkin": "2026-07-10",
+      "checkout": "2026-07-15"
+    },
+    "additionalneeds": "Airport Shuttle"
+  },
+  {
+    "firstname": "Avery",
+    "lastname": "Chen",
+    "totalprice": 0,
+    "depositpaid": false,
+    "bookingdates": {
+      "checkin": "2026-08-01",
+      "checkout": "2026-08-01"
+    }
+  },
+  {
+    "firstname": "Liam",
+    "lastname": "O'Connor",
+    "totalprice": 9999,
+    "depositpaid": true,
+    "bookingdates": {
+      "checkin": "2026-09-15",
+      "checkout": "2026-09-20"
+    },
+    "additionalneeds": "Late Checkout & Crib"
+  }
+]
