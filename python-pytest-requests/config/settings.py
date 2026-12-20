@@ -36,13 +36,13 @@ _ENV_DEFAULTS: Dict[str, EnvConfig] = {
     ),
     "dev": EnvConfig(
         env="dev",
-        base_url="https://restful-booker.herokuapp.com",
-        timeout_seconds=15.0,
+        base_url="http://localhost:3001",
+        timeout_seconds=10.0,
         log_requests=True,
         auth_enabled=True,
         auth_username="admin",
         auth_password="password123",
-        sla_max_ms=5000,
+        sla_max_ms=2000,
     ),
     "mock": EnvConfig(
         env="mock",

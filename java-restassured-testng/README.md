@@ -62,6 +62,9 @@ cd java-restassured-testng
 # Stateful local mock server (80/80 standard REST/HTTP checks)
 mvn test -Denv=mock
 
+# Local development Restful-Booker server
+mvn test -Denv=dev
+
 # Live Restful-Booker QA environment
 mvn test -Denv=qa
 

@@ -55,6 +55,9 @@ pip install -r requirements.txt
 # Local HTTP/REST-compliant mock server (81/81 checks pass)
 pytest --env=mock
 
+# Local development Restful-Booker server
+pytest --env=dev
+
 # Live Restful-Booker QA sandbox
 pytest --env=qa
 
