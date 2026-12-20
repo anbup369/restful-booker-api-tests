@@ -1,0 +1,22 @@
+{
+  "name": "restful-booker-js-playwright",
+  "version": "1.0.0",
+  "description": "Modular Restful-Booker API test automation framework using TypeScript, Playwright Test, Ajv, and Allure",
+  "private": true,
+  "scripts": {
+    "clean": "node -e \"const fs=require('fs'); for (const p of ['reports','test-results']) fs.rmSync(p,{recursive:true,force:true});\"",
+    "test": "playwright test",
+    "test:mock": "node -e \"process.env.TEST_ENV='mock'; require('child_process').execSync('npx playwright test',{stdio:'inherit'})\"",
+    "test:dev": "node -e \"process.env.TEST_ENV='dev'; require('child_process').execSync('npx playwright test',{stdio:'inherit'})\"",
+    "test:qa": "node -e \"process.env.TEST_ENV='qa'; require('child_process').execSync('npx playwright test',{stdio:'inherit'})\"",
+    "test:smoke": "npx playwright test --grep @smoke",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0",
+    "@types/node": "^22.15.0",
+    "ajv": "^8.17.1",
+    "allure-playwright": "^3.2.1",
+    "typescript": "^5.8.3"
+  }
+}

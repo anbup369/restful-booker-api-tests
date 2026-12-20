@@ -51,6 +51,12 @@ venv/
 reports/
 *.egg-info/
 
+# Node.js & Playwright
+node_modules/
+test-results/
+playwright-report/
+blob-report/
+
 # OS files
 .DS_Store
 Thumbs.db
