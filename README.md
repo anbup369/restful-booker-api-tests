@@ -32,15 +32,16 @@ restful-booker-api-tests/
 ├── Manual_Test_Cases.md          # Shared framework-agnostic manual test suite (47 test cases)
 ├── README.md                     # Repository overview (this file)
 ├── .gitignore
-└── java-restassured-testng/      # Java 21 + REST Assured + TestNG automation framework
-    ├── Automation_Plan.md        # Java-specific automation architecture & traceability
-    ├── README.md                 # Setup, configuration, and execution guide
-    └── ...
+├── java-restassured-testng/      # Java 21 + REST Assured + TestNG automation framework
+│   ├── Automation_Plan.md        # Java-specific automation architecture & traceability
+│   └── README.md                 # Setup, configuration, and execution guide
+└── python-pytest-requests/       # Python + Pytest + Requests + Pydantic + Allure framework
+    └── README.md                 # Setup, configuration, and execution guide
 ```
 
-### Planned Frameworks
+### Frameworks
 - **Java:** `java-restassured-testng/` — Java 21, REST Assured, TestNG, Jackson, AssertJ, Log4j2, Allure Report *(Implemented)*
-- **Python:** *Planned* (`pytest` + `requests` / `httpx`)
+- **Python:** `python-pytest-requests/` — Python 3.10+, Pytest, Requests, Pydantic, Allure Report *(Implemented)*
 - **JavaScript / TypeScript:** *Planned* (`Playwright` / `Supertest`)
 
 ---
@@ -49,3 +50,4 @@ restful-booker-api-tests/
 
 - **Manual Testing:** Start with [Manual_Test_Cases.md](./Manual_Test_Cases.md) (designed for Postman, Bruno, Insomnia, or `curl`).
 - **Java Automation:** See [java-restassured-testng/README.md](./java-restassured-testng/README.md) and [java-restassured-testng/Automation_Plan.md](./java-restassured-testng/Automation_Plan.md) to run the suite against the local compliant mock server (`mvn test -Denv=mock`) or the live QA sandbox (`mvn test -Denv=qa`).
+- **Python Automation:** See [python-pytest-requests/README.md](./python-pytest-requests/README.md) to run the suite against the local mock server (`py -m pytest --env=mock`) or the live QA sandbox (`py -m pytest --env=qa`).

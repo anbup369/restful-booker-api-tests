@@ -1,0 +1,30 @@
+[project]
+name = "restful-booker-python-pytest"
+version = "1.0.0"
+description = "Modular Restful-Booker API test automation framework using Python, Pytest, Requests, Pydantic, and Allure"
+requires-python = ">=3.10"
+dependencies = [
+    "pytest>=8.0.0",
+    "requests>=2.31.0",
+    "pydantic>=2.6.0",
+    "python-dotenv>=1.0.0",
+    "allure-pytest>=2.13.5",
+]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-v --strict-markers --tb=short --junitxml=reports/junit.xml --alluredir=reports/allure-results"
+log_cli = true
+log_cli_level = "INFO"
+log_cli_format = "%(asctime)s [%(levelname)s] %(name)s - %(message)s"
+log_cli_date_format = "%H:%M:%S"
+markers = [
+    "smoke: quick critical-path API checks",
+    "regression: full API regression suite",
+    "negative: negative and error-handling scenarios",
+    "security: security, injection, and header checks",
+    "performance: SLA and concurrency checks",
+    "mock: tests targeting mock-only transient fault injection",
+]

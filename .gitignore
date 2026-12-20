@@ -41,6 +41,16 @@ hs_err_pid*
 # Local reference docs & defect answer key
 docs/
 
+# Python, Pytest & Virtualenvs
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+reports/
+*.egg-info/
+
 # OS files
 .DS_Store
 Thumbs.db
