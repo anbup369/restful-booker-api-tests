@@ -5,7 +5,7 @@ Modular, parallel API test automation framework for **Restful-Booker** built wit
 ## Project Structure
 
 ```text
-js-playwright/
+typescript-playwright/
 ├── package.json
 ├── tsconfig.json
 ├── playwright.config.ts                 # Reporters (List, JUnit, HTML, Allure) & globalSetup
@@ -37,7 +37,7 @@ js-playwright/
 ## Setup
 
 ```powershell
-cd js-playwright
+cd typescript-playwright
 npm install
 ```
 

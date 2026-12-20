@@ -1,4 +1,4 @@
-name: JS/TS API Tests (Playwright)
+name: TypeScript API Tests (Playwright)
 
 on:
   # Temporarily disabled automatic runs on push/PR; uncomment to re-enable CI triggers:
@@ -6,14 +6,14 @@ on:
   #   branches:
   #     - main
   #   paths:
-  #     - 'js-playwright/**'
-  #     - '.github/workflows/js-api-tests.yml'
+  #     - 'typescript-playwright/**'
+  #     - '.github/workflows/ts-api-tests.yml'
   # pull_request:
   #   branches:
   #     - main
   #   paths:
-  #     - 'js-playwright/**'
-  #     - '.github/workflows/js-api-tests.yml'
+  #     - 'typescript-playwright/**'
+  #     - '.github/workflows/ts-api-tests.yml'
   workflow_dispatch:
     inputs:
       env:
@@ -32,7 +32,7 @@ jobs:
 
     defaults:
       run:
-        working-directory: js-playwright
+        working-directory: typescript-playwright
 
     steps:
       - name: Checkout repository
@@ -43,7 +43,7 @@ jobs:
         with:
           node-version: '22'
           cache: 'npm'
-          cache-dependency-path: js-playwright/package-lock.json
+          cache-dependency-path: typescript-playwright/package-lock.json
 
       - name: Install dependencies
         run: npm ci
@@ -61,8 +61,8 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: js-playwright-reports-${{ inputs.env || 'mock' }}
+          name: ts-playwright-reports-${{ inputs.env || 'mock' }}
           path: |
-            js-playwright/reports/
+            typescript-playwright/reports/
           retention-days: 14
           if-no-files-found: ignore

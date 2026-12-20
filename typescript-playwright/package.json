@@ -1,5 +1,5 @@
 {
-  "name": "restful-booker-js-playwright",
+  "name": "restful-booker-typescript-playwright",
   "version": "1.0.0",
   "description": "Modular Restful-Booker API test automation framework using TypeScript, Playwright Test, Ajv, and Allure",
   "private": true,

@@ -3,7 +3,7 @@
 **Target API**: `https://restful-booker.herokuapp.com/`  
 **API Documentation Source**: https://restful-booker.herokuapp.com/apidoc/index.html  
 **Manual Test Cases**: [Manual_Test_Cases.md](../Manual_Test_Cases.md)  
-**Target Framework**: `js-playwright` (TypeScript, Playwright Test `APIRequestContext`, Ajv, Allure Report)
+**Target Framework**: `typescript-playwright` (TypeScript, Playwright Test `APIRequestContext`, Ajv, Allure Report)
 
 ---
 
@@ -17,7 +17,7 @@ The Restful-Booker documentation defines **7 endpoints** across 3 functional gro
 
 ---
 
-## 2. Architecture & Adaptations (`js-playwright`)
+## 2. Architecture & Adaptations (`typescript-playwright`)
 
 1. **Environment Configuration (`config/settings.ts`)**: Supports `qa` (`https://restful-booker.herokuapp.com`), `dev` (`http://localhost:3001`), and `mock` (`http://127.0.0.1:18080`) with env-var overrides (`TEST_ENV`, `BASE_URL`, `AUTH_USERNAME`, `AUTH_PASSWORD`, `REQUEST_TIMEOUT_MS`, `SLA_MAX_MS`, `LOG_REQUESTS`).
 2. **Authentication (`src/auth/tokenManager.ts` & `src/client/apiClient.ts`)**: `TokenManager` caches `POST /auth` tokens, supports `createFreshToken(...)` (`RB-AUTH-003`), and builds `Basic` auth headers. `ApiClient` injects `Cookie: token=<token>` only when `includeAuth=true` and no explicit `Cookie`/`Authorization` header is passed.
@@ -115,7 +115,7 @@ The Restful-Booker documentation defines **7 endpoints** across 3 functional gro
 ## 8. Reporting & CI/CD Pipeline Plan
 
 - **Reports**: Allure (`reports/allure-results/`), Playwright HTML (`reports/html/`), and JUnit XML (`reports/junit.xml`).
-- **CI/CD (`.github/workflows/js-api-tests.yml`)**: `push`/`pull_request` triggers are temporarily commented out (`workflow_dispatch` only); runs `npm ci`, `npm run typecheck`, `npx playwright test`, and uploads `js-playwright/reports/`.
+- **CI/CD (`.github/workflows/ts-api-tests.yml`)**: `push`/`pull_request` triggers are temporarily commented out (`workflow_dispatch` only); runs `npm ci`, `npm run typecheck`, `npx playwright test`, and uploads `typescript-playwright/reports/`.
 
 ---
 
@@ -124,4 +124,4 @@ The Restful-Booker documentation defines **7 endpoints** across 3 functional gro
 - [x] All 44 automated `RB-*` IDs (**81** Playwright checks across 6 spec files) implemented and typechecked (`tsc --noEmit`).
 - [x] `npm run test:mock` passes (`81/81` passed in `6.0s`).
 - [x] Allure, Playwright HTML, and JUnit XML reporters configured and verified.
-- [x] `.github/workflows/js-api-tests.yml`, `js-playwright/README.md`, `.gitignore`, and root `README.md` updated.
+- [x] `.github/workflows/ts-api-tests.yml`, `typescript-playwright/README.md`, `.gitignore`, and root `README.md` updated.
