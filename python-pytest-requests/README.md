@@ -75,4 +75,5 @@ pytest --env=mock -m smoke
 
 ## Related Documentation
 
+- [Automation Plan](./Automation_Plan.md)
 - [Manual Test Cases](../Manual_Test_Cases.md)
