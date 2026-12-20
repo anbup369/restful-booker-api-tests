@@ -3,7 +3,7 @@
 **Target API**: `https://restful-booker.herokuapp.com/`  
 **API Documentation Source**: https://restful-booker.herokuapp.com/apidoc/index.html  
 **Manual Test Cases**: [Manual_Test_Cases.md](../Manual_Test_Cases.md)  
-**Target Framework**: `java-restassured-testng` (Java 21, REST Assured 5.5.5, TestNG 7.11.0, Jackson 2.18.2, AssertJ 3.27.2, Log4j2)
+**Target Framework**: `java-restassured-testng` (Java 21, REST Assured 5.5.5, TestNG 7.11.0, Jackson 2.18.2, AssertJ 3.27.2, Log4j2, Allure Report 2.29.1)
 
 ---
 
@@ -221,8 +221,8 @@ The Restful-Booker documentation defines **7 endpoints** across 3 functional gro
 - `auth/TokenManager.java`: Implement real `POST /auth` token fetch and refresh logic.
 - `filters/AuthFilter.java`: Inject `Cookie: token=<token>` instead of `Authorization: Bearer ...` when `auth.enabled=true` and no auth header is already set.
 - `client/RestClient.java`: Add `Map<String, String> headers` overloads for `put`, `patch`, and `delete`.
-- `specs/SpecFactory.java`: Add `statusResponseSpec(int)` / `textResponseSpec(int)` for non-JSON responses (`/ping`, `DELETE /booking/{id}`).
-- `pom.xml`: Optionally add `jackson-dataformat-xml` (for XML POJO serialization) and Allure/Extent reporting dependencies.
+- `specs/SpecFactory.java`: Add `statusResponseSpec(int)` / `textResponseSpec(int)` for non-JSON responses (`/ping`, `DELETE /booking/{id}`), and register `AllureRestAssured` filter.
+- `pom.xml`: Add `allure-testng`, `allure-rest-assured`, and `allure-maven` reporting dependencies/plugin (plus `src/test/resources/allure.properties`).
 
 ### Files to Add / Update (`src/test/`)
 - **Test Classes**:
@@ -274,12 +274,12 @@ The Restful-Booker documentation defines **7 endpoints** across 3 functional gro
 ## 8. Reporting & CI/CD Pipeline Plan
 
 - **Test Reporting**:
-  - Enhance `TestListener` with **Allure** (or **ExtentReports**) to attach `Correlation-Id`, masked request/response payloads (`password`, `token`, and `Authorization` redacted), and failure diagnostics alongside Surefire XML/HTML reports.
+  - **Allure Report** (`allure-testng` + `allure-rest-assured` + `allure-maven`) is integrated via `SpecFactory` (`AllureRestAssured`) and `src/test/resources/allure.properties` to automatically attach HTTP request/response payloads alongside `TestListener` Log4j2 logs and Surefire XML/HTML reports.
 - **CI/CD Pipeline Stages**:
   1. **Build & Compile**: `mvn test-compile`
   2. **Smoke Gate**: `mvn test -Denv=qa -Dgroups=smoke`
   3. **Full Regression (Mock + QA)**: `mvn test -Denv=mock` followed by `mvn test -Denv=qa`
-  4. **Publish Artifacts**: Archive Surefire + Allure/Extent reports and Log4j2 logs.
+  4. **Generate & Publish Artifacts**: `mvn allure:report` and archive `target/site/allure-maven-plugin/`, `target/allure-results/`, `target/surefire-reports/`, and `logs/api-tests.log`.
   - Pass `auth.username` and `auth.password` via CI secrets / environment variables rather than committing credentials.
 
 ---

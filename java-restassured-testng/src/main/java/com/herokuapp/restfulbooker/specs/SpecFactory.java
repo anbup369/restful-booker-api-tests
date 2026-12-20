@@ -3,6 +3,7 @@ package com.herokuapp.restfulbooker.specs;
 import com.herokuapp.restfulbooker.config.ConfigManager;
 import com.herokuapp.restfulbooker.filters.AuthFilter;
 import com.herokuapp.restfulbooker.filters.CorrelationIdFilter;
+import io.qameta.allure.restassured.AllureRestAssured;
 import io.restassured.RestAssured;
 import io.restassured.builder.RequestSpecBuilder;
 import io.restassured.builder.ResponseSpecBuilder;
@@ -24,6 +25,7 @@ public final class SpecFactory {
 
     private static final AuthFilter AUTH_FILTER = new AuthFilter();
     private static final CorrelationIdFilter CORRELATION_ID_FILTER = new CorrelationIdFilter();
+    private static final AllureRestAssured ALLURE_FILTER = new AllureRestAssured();
     private static final Set<String> REDACTED_HEADERS = Set.of("Authorization", "Cookie");
 
     private SpecFactory() {
@@ -47,6 +49,7 @@ public final class SpecFactory {
         if (includeAuth) {
             builder.addFilter(AUTH_FILTER);
         }
+        builder.addFilter(ALLURE_FILTER);
         if (ConfigManager.getBoolean("log.all", false)) {
             builder.log(LogDetail.ALL);
         }

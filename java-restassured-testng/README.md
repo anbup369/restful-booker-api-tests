@@ -1,6 +1,6 @@
 # Restful-Booker Java + REST Assured + TestNG API Automation Framework
 
-Modular, thread-safe API test automation framework for **Restful-Booker** built with **Java 21**, **REST Assured**, **TestNG**, **Jackson**, **AssertJ**, and **Log4j2**.
+Modular, thread-safe API test automation framework for **Restful-Booker** built with **Java 21**, **REST Assured**, **TestNG**, **Jackson**, **AssertJ**, **Log4j2**, and **Allure Report**.
 
 ## Project Structure
 
@@ -41,6 +41,7 @@ java-restassured-testng/
         └── resources/
             ├── schemas/                        # auth, booking, booking-ids, create-booking JSON Schemas
             ├── testdata/bookings-data.json     # Data-driven booking profiles
+            ├── allure.properties               # Allure results directory config
             └── testng.xml                      # Parallel TestNG suite configuration
 ```
 
@@ -80,5 +81,22 @@ mvn test -Denv=qa -Dgroups=smoke
 
 ## Reports & Logs
 
+- **Allure Report** *(No separate Allure CLI installation required)*:
+  - **Setup**: Configured via `allure-testng` + `allure-rest-assured` (`2.29.1`), `allure-maven` (`2.15.2`) in `pom.xml`, and `src/test/resources/allure.properties`.
+  - **Automatic HTTP Attachments**: `SpecFactory` registers `AllureRestAssured`, attaching request/response headers, URLs, and payloads to each test case automatically.
+  - **Generate & View**:
+    - Run tests to emit raw results into `target/allure-results/`:
+      ```bash
+      mvn test -Denv=mock
+      ```
+    - Generate static HTML report (`target/site/allure-maven-plugin/index.html`) — `allure-maven` automatically downloads the Allure commandline into `.allure/` (gitignored) on first run:
+      ```bash
+      mvn allure:report
+      ```
+    - Open interactive report directly in your browser:
+      ```bash
+      mvn allure:serve
+      ```
+    - *Windows TLS note*: If Maven Central downloads fail with a PKIX certificate error, set `$env:MAVEN_OPTS = "-Djavax.net.ssl.trustStoreType=Windows-ROOT"` (PowerShell) before running Maven.
 - **Surefire XML/HTML Reports**: `target/surefire-reports/`
 - **Execution Logs**: `logs/api-tests.log`
