@@ -28,6 +28,7 @@ A multi-framework API testing repository for **Restful-Booker** (`https://restfu
 
 ```text
 restful-booker-api-tests/
+├── .github/workflows/            # GitHub Actions CI workflows (Java API tests & Allure reports)
 ├── Manual_Test_Cases.md          # Shared framework-agnostic manual test suite (47 test cases)
 ├── README.md                     # Repository overview (this file)
 ├── .gitignore
@@ -38,7 +39,7 @@ restful-booker-api-tests/
 ```
 
 ### Planned Frameworks
-- **Java:** `java-restassured-testng/` — Java 21, REST Assured, TestNG, Jackson, AssertJ, Log4j2 *(Implemented)*
+- **Java:** `java-restassured-testng/` — Java 21, REST Assured, TestNG, Jackson, AssertJ, Log4j2, Allure Report *(Implemented)*
 - **Python:** *Planned* (`pytest` + `requests` / `httpx`)
 - **JavaScript / TypeScript:** *Planned* (`Playwright` / `Supertest`)
 

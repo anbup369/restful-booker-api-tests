@@ -275,12 +275,10 @@ The Restful-Booker documentation defines **7 endpoints** across 3 functional gro
 
 - **Test Reporting**:
   - **Allure Report** (`allure-testng` + `allure-rest-assured` + `allure-maven`) is integrated via `SpecFactory` (`AllureRestAssured`) and `src/test/resources/allure.properties` to automatically attach HTTP request/response payloads alongside `TestListener` Log4j2 logs and Surefire XML/HTML reports.
-- **CI/CD Pipeline Stages**:
-  1. **Build & Compile**: `mvn test-compile`
-  2. **Smoke Gate**: `mvn test -Denv=qa -Dgroups=smoke`
-  3. **Full Regression (Mock + QA)**: `mvn test -Denv=mock` followed by `mvn test -Denv=qa`
-  4. **Generate & Publish Artifacts**: `mvn allure:report` and archive `target/site/allure-maven-plugin/`, `target/allure-results/`, `target/surefire-reports/`, and `logs/api-tests.log`.
-  - Pass `auth.username` and `auth.password` via CI secrets / environment variables rather than committing credentials.
+- **CI/CD Pipeline (`.github/workflows/java-api-tests.yml`)**:
+  1. **Automatic Triggers (`push` / `pull_request`)**: Temporarily commented out (`workflow_dispatch` only) so CI does not run automatically on push; uncomment `push`/`pull_request` in the workflow file when ready to re-enable.
+  2. **Manual QA Dispatch (`workflow_dispatch`)**: Supports running `env=mock` or `env=qa` (`continue-on-error: true` on `qa` so intentional sandbox defects are reported without blocking merges).
+  3. **Report & Artifact Publishing**: Runs `mvn allure:report -B` (`if: always()`) and archives `target/site/allure-maven-plugin/`, `target/surefire-reports/`, and `logs/api-tests.log`.
 
 ---
 

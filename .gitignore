@@ -1,6 +1,9 @@
-# Maven & TestNG build / report outputs
+# Maven, TestNG & Allure build / report outputs
 target/
 test-output/
+.allure/
+allure-results/
+allure-report/
 pom.xml.tag
 pom.xml.releaseBackup
 pom.xml.versionsBackup

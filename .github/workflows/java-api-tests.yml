@@ -1,0 +1,73 @@
+name: Java API Tests (REST Assured + TestNG)
+
+on:
+  # Temporarily disabled automatic runs on push/PR; uncomment to re-enable CI triggers:
+  # push:
+  #   branches:
+  #     - main
+  #   paths:
+  #     - 'java-restassured-testng/**'
+  #     - '.github/workflows/java-api-tests.yml'
+  # pull_request:
+  #   branches:
+  #     - main
+  #   paths:
+  #     - 'java-restassured-testng/**'
+  #     - '.github/workflows/java-api-tests.yml'
+  workflow_dispatch:
+    inputs:
+      env:
+        description: 'Target environment to run against'
+        required: true
+        default: 'mock'
+        type: choice
+        options:
+          - mock
+          - qa
+
+jobs:
+  api-tests:
+    name: Run Tests (${{ inputs.env || 'mock' }})
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: java-restassured-testng
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21 & Maven cache
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+          cache: 'maven'
+
+      - name: Run API test suite
+        continue-on-error: ${{ inputs.env == 'qa' }}
+        run: mvn test -B -Denv=${{ inputs.env || 'mock' }}
+
+      - name: Generate Allure HTML report
+        if: always()
+        run: mvn allure:report -B
+
+      - name: Upload Allure HTML report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-report-${{ inputs.env || 'mock' }}
+          path: java-restassured-testng/target/site/allure-maven-plugin/
+          retention-days: 14
+
+      - name: Upload Surefire reports and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: surefire-and-logs-${{ inputs.env || 'mock' }}
+          path: |
+            java-restassured-testng/target/surefire-reports/
+            java-restassured-testng/logs/
+          retention-days: 14
+          if-no-files-found: ignore
