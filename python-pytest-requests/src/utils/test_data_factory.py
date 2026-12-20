@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import uuid
 from typing import Any, Dict
+from xml.sax.saxutils import escape as xml_escape
 
 
 def unique_suffix() -> str:
@@ -37,17 +38,17 @@ def unique_booking(
 
 def booking_to_xml(booking: Dict[str, Any]) -> str:
     needs = booking.get("additionalneeds")
-    needs_xml = f"<additionalneeds>{needs}</additionalneeds>" if needs is not None else ""
+    needs_xml = f"<additionalneeds>{xml_escape(str(needs))}</additionalneeds>" if needs is not None else ""
     deposit = str(booking["depositpaid"]).lower()
     return (
         "<booking>"
-        f"<firstname>{booking['firstname']}</firstname>"
-        f"<lastname>{booking['lastname']}</lastname>"
+        f"<firstname>{xml_escape(str(booking['firstname']))}</firstname>"
+        f"<lastname>{xml_escape(str(booking['lastname']))}</lastname>"
         f"<totalprice>{booking['totalprice']}</totalprice>"
         f"<depositpaid>{deposit}</depositpaid>"
         "<bookingdates>"
-        f"<checkin>{booking['bookingdates']['checkin']}</checkin>"
-        f"<checkout>{booking['bookingdates']['checkout']}</checkout>"
+        f"<checkin>{xml_escape(str(booking['bookingdates']['checkin']))}</checkin>"
+        f"<checkout>{xml_escape(str(booking['bookingdates']['checkout']))}</checkout>"
         "</bookingdates>"
         f"{needs_xml}"
         "</booking>"

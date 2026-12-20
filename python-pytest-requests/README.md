@@ -27,7 +27,7 @@ python-pytest-requests/
     ├── testdata/bookings_data.json      # Data-driven booking profiles
     ├── test_ping_api.py                 # RB-PING-001 to 002
     ├── test_auth_api.py                 # RB-AUTH-001 to 003, RB-CONTRACT-001
-    ├── test_booking_crud_api.py         # RB-BOOK-001 to 007, RB-DDT-001
+    ├── test_booking_crud_api.py         # RB-BOOK-001 to 009, RB-CONTRACT-002, RB-BOUND-003 to 004, RB-DDT-001
     ├── test_booking_search_api.py       # RB-SRCH-001 to 004
     ├── test_booking_negative_api.py     # RB-AUTH-004, RB-NEG-001 to 006, RB-BOUND-001 to 002
     └── test_booking_security_perf_api.py # RB-SEC-001 to 006, RB-I18N, RB-CONC, RB-RES, RB-PERF
@@ -52,7 +52,7 @@ pip install -r requirements.txt
 *(With `.venv` activated:)*
 
 ```powershell
-# Local HTTP/REST-compliant mock server (75/75 checks pass)
+# Local HTTP/REST-compliant mock server (81/81 checks pass)
 pytest --env=mock
 
 # Live Restful-Booker QA sandbox
@@ -66,10 +66,15 @@ pytest --env=mock -m smoke
 
 ## Reports
 
-- **Allure Results**: `reports/allure-results/` (automatically populated on every `pytest` run via `pyproject.toml`, including redacted HTTP request/response attachments; pass `--clean-alluredir` to clear prior run results).
-- **View Allure Report** *(requires Allure CLI installed, e.g., via Scoop on Windows: `scoop install allure`)*:
+- **Allure Results**: `reports/allure-results/` (automatically populated during `pytest` runs via `pyproject.toml`, including redacted HTTP request/response attachments; pass `--clean-alluredir` to clear prior run results).
+- **Generate & Launch Allure Report** *(requires Allure CLI installed, e.g., via Scoop on Windows: `scoop install allure`)*:
   ```powershell
+  # Option 1: Open interactive report directly from raw results
   allure serve reports/allure-results
+
+  # Option 2: Generate static HTML folder and open it
+  allure generate reports/allure-results -o reports/allure-report --clean
+  allure open reports/allure-report
   ```
 - **JUnit XML Report**: `reports/junit.xml`
 

@@ -125,11 +125,14 @@ The Restful-Booker documentation defines **7 endpoints** across 3 functional gro
 | `RB-BOOK-005` | Delete booking (`201`), `GET` `404`, absent from list | `DELETE /booking/{id}` | P0 | `smoke`, `regression` | `tests/test_booking_crud_api.py` |
 | `RB-BOOK-006` | Chained E2E booking lifecycle | All endpoints | P0 | `smoke`, `regression` | `tests/test_booking_crud_api.py` |
 | `RB-BOOK-007` | XML content negotiation (`text/xml` / `application/xml`) | `POST`/`GET`/`PUT`/`PATCH` | P1 | `regression` | `tests/test_booking_crud_api.py` |
+| `RB-BOOK-008` | Mixed JSON ↔ XML content negotiation | `POST`/`PUT`/`PATCH` | P2 | `regression` | `tests/test_booking_crud_api.py` |
+| `RB-BOOK-009` | Non-idempotent `POST /booking` duplicate payloads | `POST /booking` | P2 | `regression` | `tests/test_booking_crud_api.py` |
 | `RB-SRCH-001` | List all booking IDs + schema | `GET /booking` | P1 | `smoke`, `regression` | `tests/test_booking_search_api.py` |
 | `RB-SRCH-002` | Filter by `firstname`, `lastname`, `checkin`, `checkout` & combined | `GET /booking` | P1 | `regression` | `tests/test_booking_search_api.py` |
 | `RB-SRCH-003` | No-match filter `[]` & invalid date filter `400` | `GET /booking` | P2 | `negative`, `regression` | `tests/test_booking_search_api.py` |
 | `RB-SRCH-004` | Multiple matches, case sensitivity & date boundaries | `GET /booking` | P2 | `regression` | `tests/test_booking_search_api.py` |
 | `RB-CONTRACT-001` | JSON Schema & Pydantic validation across JSON endpoints | All JSON endpoints | P0 | `smoke`, `regression` | `test_auth_api` / `crud` / `search` |
+| `RB-CONTRACT-002` | Response headers & error payload hygiene | All endpoints | P1 | `regression` | `tests/test_booking_crud_api.py` |
 | `RB-DDT-001` | Data-driven booking profiles (`bookings_data.json`) | `POST`/`GET` `/booking` | P1 | `regression` | `tests/test_booking_crud_api.py` |
 | `RB-NEG-001` | Unauthenticated, invalid/empty Cookie, or Bearer → `403` | `PUT`/`PATCH`/`DELETE` | P0 | `negative`, `regression` | `tests/test_booking_negative_api.py` |
 | `RB-NEG-002` | Missing/null fields, invalid types, extra field & `PUT` invalid payloads | `POST`/`PUT` `/booking` | P1 | `negative`, `regression` | `tests/test_booking_negative_api.py` |
@@ -139,9 +142,11 @@ The Restful-Booker documentation defines **7 endpoints** across 3 functional gro
 | `RB-NEG-006` | Partial payload rejected on `PUT` with `400` | `PUT /booking/{id}` | P1 | `negative`, `regression` | `tests/test_booking_negative_api.py` |
 | `RB-BOUND-001` | Empty & whitespace-only strings rejected (`400`) | `POST`/`PUT` `/booking` | P2 | `negative`, `regression` | `tests/test_booking_negative_api.py` |
 | `RB-BOUND-002` | Zero & decimal `totalprice` boundary handling | `POST /booking` | P2 | `regression` | `tests/test_booking_negative_api.py` |
+| `RB-BOUND-003` | Same-day & historical date bookings | `POST`/`GET` `/booking` | P2 | `regression` | `tests/test_booking_crud_api.py` |
+| `RB-BOUND-004` | XML special character & entity escaping | `POST` `/booking` | P2 | `regression` | `tests/test_booking_crud_api.py` |
 | `RB-SEC-001` | SQL & NoSQL injection payloads (4 parametrized checks) | `POST /auth`, `/booking`, `GET /booking` | P1 | `security`, `regression` | `tests/test_booking_security_perf_api.py` |
 | `RB-SEC-002` | XSS payload stored & returned safely as JSON | `POST`/`GET` `/booking` | P1 | `security`, `regression` | `tests/test_booking_security_perf_api.py` |
-| `RB-SEC-003` | Unauthenticated writes rejected; Basic auth allowed on PATCH/DELETE | `PATCH`/`DELETE` `/booking/{id}` | P1 | `security`, `regression` | `tests/test_booking_security_perf_api.py` |
+| `RB-SEC-003` | Unauthenticated writes rejected; Basic auth on PATCH/DELETE; 10KB+ payload | `POST`/`PATCH`/`DELETE` `/booking` | P1 | `security`, `regression` | `tests/test_booking_security_perf_api.py` |
 | `RB-SEC-004` | No `Set-Cookie` or credential leakage on `GET /booking/{id}` | `GET /booking/{id}` | P1 | `security`, `regression` | `tests/test_booking_security_perf_api.py` |
 | `RB-SEC-005` | Auth response is not publicly cacheable | `POST /auth` | P2 | `security`, `regression` | `tests/test_booking_security_perf_api.py` |
 | `RB-SEC-006` | Sequential `POST /booking` IDs not predictably `+1` | `POST /booking` | P2 | `security`, `regression` | `tests/test_booking_security_perf_api.py` |
@@ -181,7 +186,7 @@ The Restful-Booker documentation defines **7 endpoints** across 3 functional gro
   - Executes all `smoke`, `regression`, `negative`, `security`, and `performance` checks against the live sandbox (skipping only mock-only `RB-RES-001`).
   - Uses conservative concurrency (`max_workers=5` on `RB-CONC-001`) and `5000ms` SLA (`SLA_MAX_MS`) to accommodate Heroku latency.
 - **`pytest --env=mock` (`mock_server.py`)**:
-  - Executes all **75** checks deterministically (`75/75` pass) with zero external network flakiness, strict `2000ms` SLA, and `503` fault-injection retry verification.
+  - Executes all **81** checks deterministically (`81/81` pass) with zero external network flakiness, strict `2000ms` SLA, and `503` fault-injection retry verification.
 
 ---
 
@@ -199,8 +204,8 @@ The Restful-Booker documentation defines **7 endpoints** across 3 functional gro
 
 ## 9. Definition of Done (DoD)
 
-- [x] All automated `RB-*` test cases in `Manual_Test_Cases.md` are implemented (**75** Pytest executions across 6 test modules).
-- [x] `pytest --env=mock` passes with `0` failures and `0` skipped tests (`75/75` passed inside `.venv`).
+- [x] All automated `RB-*` test cases in `Manual_Test_Cases.md` are implemented (**81** Pytest executions across 6 test modules, 100% parity with all 44 `RB-*` IDs).
+- [x] `pytest --env=mock` passes with `0` failures and `0` skipped tests (`81/81` passed inside `.venv`).
 - [x] `pytest --env=qa` runs cleanly (`37 passed, 37 failed, 1 skipped` — all 37 failures confirmed as intentional/known Restful-Booker sandbox defects).
 - [x] Allure results (`reports/allure-results/`), HTML generation, and JUnit XML (`reports/junit.xml`) are verified.
 - [x] `.github/workflows/python-api-tests.yml` and `python-pytest-requests/README.md` are in place and linked from root `README.md`.

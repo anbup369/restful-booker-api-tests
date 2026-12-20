@@ -95,6 +95,21 @@ class TestBookingSecurityAndPerfApi:
 
     @pytest.mark.security
     @pytest.mark.regression
+    @allure.title("RB-SEC-003: Oversized payload (10KB+) handled safely without 5xx")
+    def test_oversized_payload_handled_safely(
+        self,
+        booking_service: BookingService,
+        created_booking_ids: list[int],
+    ) -> None:
+        large_needs = "A" * 10240
+        resp = booking_service.create_booking(unique_booking(additionalneeds=large_needs))
+        assert resp.status_code < 500
+        assert resp.status_code in (200, 400, 413)
+        if resp.status_code == 200:
+            created_booking_ids.append(resp.json()["bookingid"])
+
+    @pytest.mark.security
+    @pytest.mark.regression
     @allure.title("RB-SEC-004: No Set-Cookie or credential leakage on GET /booking/{id}")
     def test_no_sensitive_data_exposure(
         self,

@@ -213,3 +213,117 @@ class TestBookingCrudApi:
         assert get_resp.json()["firstname"] == unique_first
         assert get_resp.json()["totalprice"] == profile["totalprice"]
         assert get_resp.json()["depositpaid"] is profile["depositpaid"]
+
+    @pytest.mark.regression
+    @allure.title("RB-BOOK-008: Mixed JSON <-> XML content negotiation across POST, PUT, PATCH")
+    def test_mixed_json_and_xml_content_negotiation(
+        self,
+        booking_service: BookingService,
+        created_booking_ids: list[int],
+    ) -> None:
+        # POST JSON, request XML response
+        json_payload = unique_booking(firstname="MixedJsonToXml")
+        post_resp = booking_service.create_booking(
+            json_payload,
+            headers={"Content-Type": "application/json", "Accept": "application/xml"},
+        )
+        assert post_resp.status_code == 200
+        assert "xml" in post_resp.headers.get("Content-Type", "").lower()
+        assert "<firstname>MixedJsonToXml</firstname>" in post_resp.text
+        start = post_resp.text.index("<bookingid>") + len("<bookingid>")
+        end = post_resp.text.index("</bookingid>")
+        booking_id = int(post_resp.text[start:end])
+        created_booking_ids.append(booking_id)
+
+        # PUT XML, request JSON response
+        put_payload = unique_booking(firstname="MixedXmlToJson")
+        put_resp = booking_service.update_booking(
+            booking_id,
+            booking_to_xml(put_payload),
+            headers={"Content-Type": "text/xml", "Accept": "application/json"},
+        )
+        assert put_resp.status_code == 200
+        assert "application/json" in put_resp.headers.get("Content-Type", "").lower()
+        assert put_resp.json()["firstname"] == "MixedXmlToJson"
+
+        # PATCH JSON, request XML response
+        patch_resp = booking_service.partial_update_booking(
+            booking_id,
+            {"firstname": "MixedPatchXml"},
+            headers={"Content-Type": "application/json", "Accept": "application/xml"},
+        )
+        assert patch_resp.status_code == 200
+        assert "xml" in patch_resp.headers.get("Content-Type", "").lower()
+        assert "<firstname>MixedPatchXml</firstname>" in patch_resp.text
+
+    @pytest.mark.regression
+    @allure.title("RB-BOOK-009: Non-idempotent POST /booking duplicate payloads create distinct IDs")
+    def test_duplicate_post_creates_distinct_bookings(
+        self,
+        booking_service: BookingService,
+        created_booking_ids: list[int],
+    ) -> None:
+        payload = unique_booking(firstname="DuplicateCheck")
+        r1 = booking_service.create_booking(payload)
+        r2 = booking_service.create_booking(payload)
+        assert r1.status_code == 200 and r2.status_code == 200
+        id1 = r1.json()["bookingid"]
+        id2 = r2.json()["bookingid"]
+        created_booking_ids.extend([id1, id2])
+        assert id1 != id2
+
+    @pytest.mark.regression
+    @allure.title("RB-CONTRACT-002: Response headers and error payload hygiene")
+    def test_response_headers_and_error_hygiene(
+        self,
+        booking_service: BookingService,
+        create_temp_booking,
+    ) -> None:
+        booking_id = create_temp_booking(unique_booking())
+        ok_resp = booking_service.get_booking(booking_id)
+        assert ok_resp.status_code == 200
+        assert "application/json" in ok_resp.headers.get("Content-Type", "").lower()
+        assert int(ok_resp.headers.get("Content-Length", "0")) > 0
+
+        err_resp = booking_service.get_booking(999999999)
+        assert err_resp.status_code == 404
+        body_lower = err_resp.text.lower()
+        assert "traceback" not in body_lower
+        assert "exception" not in body_lower
+
+    @pytest.mark.regression
+    @allure.title("RB-BOUND-003: Same-day and historical date bookings accepted")
+    def test_same_day_and_historical_date_bookings(
+        self,
+        booking_service: BookingService,
+        create_temp_booking,
+    ) -> None:
+        same_day_id = create_temp_booking(unique_booking(checkin="2026-06-15", checkout="2026-06-15"))
+        same_day_resp = booking_service.get_booking(same_day_id)
+        assert same_day_resp.status_code == 200
+        assert same_day_resp.json()["bookingdates"]["checkin"] == "2026-06-15"
+        assert same_day_resp.json()["bookingdates"]["checkout"] == "2026-06-15"
+
+        hist_id = create_temp_booking(unique_booking(checkin="2020-01-01", checkout="2020-01-05"))
+        hist_resp = booking_service.get_booking(hist_id)
+        assert hist_resp.status_code == 200
+        assert hist_resp.json()["bookingdates"]["checkin"] == "2020-01-01"
+
+    @pytest.mark.regression
+    @allure.title("RB-BOUND-004: XML special character and entity escaping round-trip")
+    def test_xml_special_character_escaping(
+        self,
+        booking_service: BookingService,
+        created_booking_ids: list[int],
+    ) -> None:
+        special_first = "O'Connor & Sons <VIP>"
+        payload = unique_booking(firstname=special_first, additionalneeds="Salt & Pepper")
+        resp = booking_service.create_booking(
+            booking_to_xml(payload),
+            headers={"Content-Type": "text/xml", "Accept": "application/json"},
+        )
+        assert resp.status_code == 200
+        booking_id = resp.json()["bookingid"]
+        created_booking_ids.append(booking_id)
+        assert resp.json()["booking"]["firstname"] == special_first
+        assert resp.json()["booking"]["additionalneeds"] == "Salt & Pepper"

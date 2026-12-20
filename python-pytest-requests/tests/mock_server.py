@@ -13,6 +13,7 @@ from datetime import date
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any, Dict, Tuple
 from urllib.parse import parse_qs, urlparse
+from xml.sax.saxutils import escape as xml_escape
 
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 EXPECTED_BASIC = base64.b64encode(b"admin:password123").decode("ascii")
@@ -30,17 +31,17 @@ def _is_valid_iso_date(val: Any) -> bool:
 
 def _booking_to_xml(booking: Dict[str, Any], root_tag: str = "booking") -> str:
     needs = booking.get("additionalneeds")
-    needs_xml = f"<additionalneeds>{needs}</additionalneeds>" if needs is not None else ""
+    needs_xml = f"<additionalneeds>{xml_escape(str(needs))}</additionalneeds>" if needs is not None else ""
     deposit = str(booking["depositpaid"]).lower()
     return (
         f"<{root_tag}>"
-        f"<firstname>{booking['firstname']}</firstname>"
-        f"<lastname>{booking['lastname']}</lastname>"
+        f"<firstname>{xml_escape(str(booking['firstname']))}</firstname>"
+        f"<lastname>{xml_escape(str(booking['lastname']))}</lastname>"
         f"<totalprice>{booking['totalprice']}</totalprice>"
         f"<depositpaid>{deposit}</depositpaid>"
         "<bookingdates>"
-        f"<checkin>{booking['bookingdates']['checkin']}</checkin>"
-        f"<checkout>{booking['bookingdates']['checkout']}</checkout>"
+        f"<checkin>{xml_escape(str(booking['bookingdates']['checkin']))}</checkin>"
+        f"<checkout>{xml_escape(str(booking['bookingdates']['checkout']))}</checkout>"
         "</bookingdates>"
         f"{needs_xml}"
         f"</{root_tag}>"
@@ -284,10 +285,10 @@ def _make_handler(state: _MockState):
 
             if path == "/auth":
                 ctype = (self.headers.get("Content-Type") or "").lower()
+                raw = self._read_body()
                 if "application/json" not in ctype:
                     self._send_text(415, "Unsupported Media Type")
                     return
-                raw = self._read_body()
                 try:
                     body = json.loads(raw) if raw else {}
                 except json.JSONDecodeError:
