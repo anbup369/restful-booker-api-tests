@@ -1,0 +1,32 @@
+[
+  {
+    "profile": "standard-deposit-paid",
+    "firstname": "Alice",
+    "lastname": "Walker",
+    "totalprice": 220,
+    "depositpaid": true,
+    "checkin": "2026-07-01",
+    "checkout": "2026-07-05",
+    "additionalneeds": "Breakfast"
+  },
+  {
+    "profile": "no-deposit-late-checkout",
+    "firstname": "Bob",
+    "lastname": "Miller",
+    "totalprice": 450,
+    "depositpaid": false,
+    "checkin": "2026-08-10",
+    "checkout": "2026-08-15",
+    "additionalneeds": "Late Checkout"
+  },
+  {
+    "profile": "budget-zero-price",
+    "firstname": "Charlie",
+    "lastname": "Davis",
+    "totalprice": 0,
+    "depositpaid": false,
+    "checkin": "2026-09-01",
+    "checkout": "2026-09-02",
+    "additionalneeds": "None"
+  }
+]

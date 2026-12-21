@@ -1,0 +1,17 @@
+{
+  "name": "restful-booker-postman-newman",
+  "version": "1.0.0",
+  "description": "Restful-Booker Postman v2.1 API test collection and Newman CLI runner",
+  "scripts": {
+    "clean": "node -e \"require('fs').rmSync('reports',{recursive:true,force:true});\"",
+    "test": "newman run collections/restful-booker.postman_collection.json -e environments/qa.postman_environment.json --reporters cli,junit,htmlextra --reporter-junit-export reports/newman-report.xml --reporter-htmlextra-export reports/newman-report.html",
+    "test:dev": "newman run collections/restful-booker.postman_collection.json -e environments/dev.postman_environment.json --reporters cli,junit,htmlextra --reporter-junit-export reports/newman-report.xml --reporter-htmlextra-export reports/newman-report.html",
+    "test:data": "newman run collections/restful-booker.postman_collection.json -e environments/qa.postman_environment.json -d data/bookings-data.json --reporters cli,junit,htmlextra --reporter-junit-export reports/newman-report.xml --reporter-htmlextra-export reports/newman-report.html",
+    "test:mock": "node scripts/run-mock.js",
+    "test:mock:data": "node scripts/run-mock.js --data"
+  },
+  "devDependencies": {
+    "newman": "^6.2.1",
+    "newman-reporter-htmlextra": "^1.23.1"
+  }
+}

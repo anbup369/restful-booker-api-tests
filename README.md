@@ -28,7 +28,7 @@ A multi-framework API testing repository for **Restful-Booker** (`https://restfu
 
 ```text
 restful-booker-api-tests/
-├── .github/workflows/            # GitHub Actions CI workflows (Java, Python & TypeScript API tests)
+├── .github/workflows/            # GitHub Actions CI workflows (Java, Python, TypeScript & Postman)
 ├── Manual_Test_Cases.md          # Shared framework-agnostic manual test suite (47 test cases)
 ├── README.md                     # Repository overview (this file)
 ├── .gitignore
@@ -38,8 +38,11 @@ restful-booker-api-tests/
 ├── python-pytest-requests/       # Python + Pytest + Requests + Pydantic + Allure framework
 │   ├── Automation_Plan.md        # Python-specific automation architecture & traceability
 │   └── README.md                 # Setup, configuration, and execution guide
-└── typescript-playwright/        # TypeScript + Playwright + Ajv + Allure framework
-    ├── Automation_Plan.md        # TypeScript-specific automation architecture & traceability
+├── typescript-playwright/        # TypeScript + Playwright + Ajv + Allure framework
+│   ├── Automation_Plan.md        # TypeScript-specific automation architecture & traceability
+│   └── README.md                 # Setup, configuration, and execution guide
+└── postman-newman/               # Postman v2.1 + Newman CLI + htmlextra framework
+    ├── Automation_Plan.md        # Postman/Newman architecture & traceability
     └── README.md                 # Setup, configuration, and execution guide
 ```
 
@@ -47,6 +50,7 @@ restful-booker-api-tests/
 - **Java:** `java-restassured-testng/` — Java 21, REST Assured, TestNG, Jackson, AssertJ, Log4j2, Allure Report *(Implemented)*
 - **Python:** `python-pytest-requests/` — Python 3.10+, Pytest, Requests, Pydantic, Allure Report *(Implemented)*
 - **TypeScript:** `typescript-playwright/` — TypeScript, Playwright Test (`APIRequestContext`), Ajv, Allure Report *(Implemented)*
+- **Postman / Newman:** `postman-newman/` — Postman Collection v2.1, Newman CLI, `htmlextra`, JUnit XML *(Implemented)*
 - **JavaScript:** *Planned* (`javascript-playwright/` with Playwright Test)
 
 ---
@@ -57,3 +61,4 @@ restful-booker-api-tests/
 - **Java Automation:** See [java-restassured-testng/README.md](./java-restassured-testng/README.md) and [java-restassured-testng/Automation_Plan.md](./java-restassured-testng/Automation_Plan.md) to run the suite against the local compliant mock server (`mvn test -Denv=mock`) or the live QA sandbox (`mvn test -Denv=qa`).
 - **Python Automation:** See [python-pytest-requests/README.md](./python-pytest-requests/README.md) and [python-pytest-requests/Automation_Plan.md](./python-pytest-requests/Automation_Plan.md) to run the suite against the local mock server (`pytest --env=mock`) or the live QA sandbox (`pytest --env=qa`).
 - **TypeScript Automation:** See [typescript-playwright/README.md](./typescript-playwright/README.md) and [typescript-playwright/Automation_Plan.md](./typescript-playwright/Automation_Plan.md) to run the suite against the local mock server (`npm run test:mock`) or the live QA sandbox (`npm run test:qa`).
+- **Postman / Newman:** See [postman-newman/README.md](./postman-newman/README.md) and [postman-newman/Automation_Plan.md](./postman-newman/Automation_Plan.md) to run via Newman (`npm run test:mock` or `npm test`).
